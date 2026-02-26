@@ -8,7 +8,8 @@ VENV_DIR = .venv
 # here we set the absolute path to the virtual environment
 export VIRTUAL_ENV = $(VENV_DIR)
 
-# creates a virtual environment for the package 
+# Creates a virtual environment for the package. This allows us to run the test.py script
+# to check that our requirements file is up to date with all required modules.
 # `make venvCreate`
 venvCreate:
 	( \

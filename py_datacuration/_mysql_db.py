@@ -2,6 +2,7 @@
 This module handles MySQL database connections.
 '''
 import pymysql
+from sqlalchemy.orm import sessionmaker, scoped_session
 from sqlalchemy import create_engine, update, insert, Table, Column, Numeric, Integer, String, MetaData
 from sqlalchemy.engine import result
 
@@ -25,7 +26,7 @@ class MySql():
         self.blnHaveCon=False
         db_connection_str = "mysql+pymysql://"+strMYSQL_USERNAME+ ":" +strMYSQL_PASSWORD +"@"+strMYSQL_HOST+"/"+ strMYSQL_DATABASE
         self.db_engine = create_engine(db_connection_str, connect_args= dict(host=strMYSQL_HOST, port=intMYSQL_PORT))
-
+        self.DbSession = scoped_session(sessionmaker(bind=self.db_engine))
 
     def checkDbConn(self):
         """

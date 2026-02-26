@@ -37,6 +37,26 @@ def dropDfDupRecords(df, lstColumns, strKeepRecord='last'):
     return df.drop_duplicates(subset=lstColumns, keep=strKeepRecord) # only keep unique household IDs
 
 
+def subsetDfByColumnNames(df, lstColumns):
+    '''
+    Filter a dataframe by a list of select columns
+    
+    Parameters
+     ----------
+     df: Full dataframe
+     lstColumns: List of column names to keep with the dataframe
+
+    Return
+     ----------
+     dataframe
+
+    Example
+     ----------
+     dfSubset = df[["SubjectId", "BodyPart"]]  # returns dataframe with only the "SubjectId" and "BodyPart" column data
+    '''
+    return df[lstColumns]
+
+
 def subsetDfByList(df, strColumn, lstValues):
     '''
     Returns a subset of a data table based on a list of values in a column.
