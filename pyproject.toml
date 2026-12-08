@@ -31,7 +31,12 @@ version_file = "_version.py"
 # For an analysis of this field vs pip's requirements files see:
 # https://packaging.python.org/discussions/install-requires-vs-requirements/
 dependencies = [
-  "setuptools-scm>=8"
+  "setuptools-scm>=8",
+  "numpy",
+  "pandas",
+  "pathlib",
+  "humanize",
+  "hashlib"
 ]
 
 # This is either text indicating the license for the distribution, or a file
